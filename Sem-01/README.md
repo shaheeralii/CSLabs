@@ -1,99 +1,101 @@
-# 🧪 Lab 12 — Pointers in C++
+# CSLab — Sem-01
 
-**Course:** Computer Programming Lab (CSL 113)
-**Lab:** 12 | **Topic:** Pointers
-**Author:** Syed Shaheer Ali
+## Overview
 
----
+This repository contains the complete Semester 1 lab work for **Computer Programming Lab (CSL 113)**, implemented in C++. It covers 12 labs progressing from basic I/O and conditionals through loops, arrays, functions, recursion, strings, structures, file handling, and pointers — each lab consisting of standalone console programs demonstrating a focused set of concepts.
 
-## 📋 Overview
+## Course Information
 
-This lab explores the fundamentals of **pointers in C++** through five practical tasks. The tasks demonstrate pointer dereferencing, pointer-based array traversal, passing arrays and structs via pointers to functions, and using dynamic tracking pointers — all grounded in real-world scenarios.
-
----
-
-## 📁 File Structure
-
-```
-Lab-12/
-├── task1_std_info_swap.cpp
-├── task2_expense_manage.cpp
-├── task3_key_swap_pointer.cpp
-├── task4_organize_books.cpp
-└── task5_find_tallest.cpp
+```text
+Course Code: CSL 113
+Course Name: Computer Programming Lab
+Language: C++
+Semester: 01
 ```
 
----
+## Repository Navigation
 
-## 🗂️ Tasks
+- [Lab-01 — C++ Fundamentals: I/O, Conditionals, and Loops](./Lab-01/README.md)
+- [Lab-02 — Conditional Logic and Decision-Making Systems](./Lab-02/README.md)
+- [Lab-03 — Loops and Iterative Computation](./Lab-03/README.md)
+- [Lab-04 — Nested Loops and Pattern Generation](./Lab-04/README.md)
+- [Lab-05 — Arrays and Array-Based Algorithms](./Lab-05/README.md)
+- [Lab-06 — Multi-Dimensional Arrays](./Lab-06/README.md)
+- [Lab-07 — Functions](./Lab-07/README.md)
+- [Lab-08 — Recursion and Function Overloading](./Lab-08/README.md)
+- [Lab-09 — String Handling](./Lab-09/README.md)
+- [Lab-10 — Structures](./Lab-10/README.md)
+- [Lab-11 — File Handling](./Lab-11/README.md)
+- [Lab-12 — Pointers](./Lab-12/README.md)
 
-### Task 1 — Student Information Swap
-**File:** `task1_std_info_swap.cpp`
+## Lab Summary
 
-Uses **struct pointers** and **pass-by-reference** to swap the internal data (name, age, and grade) of two distinct `Student` objects without copying them by value.
+| Lab | Topic | Main Concepts |
+|---|---|---|
+| Lab-01 | C++ Fundamentals: I/O, Conditionals, and Loops | Variables, `if-else`/`switch`, `while` loops, `iomanip` |
+| Lab-02 | Conditional Logic and Decision-Making Systems | `if-else` ladders, logical operators, `switch-case`, input validation |
+| Lab-03 | Loops and Iterative Computation | `for`/`do-while` loops, nested loops, string accumulation |
+| Lab-04 | Nested Loops and Pattern Generation | Two-level nested loops, geometric patterns, menu-driven `switch` |
+| Lab-05 | Arrays and Array-Based Algorithms | Parallel arrays, linear search, array rotation, array reversal |
+| Lab-06 | Multi-Dimensional Arrays | 2D arrays, matrix addition/transpose, linearization, grid-based games |
+| Lab-07 | Functions | Return-value functions, pass-by-reference, multi-parameter logic |
+| Lab-08 | Recursion and Function Overloading | Recursive base/recursive cases, function overloading |
+| Lab-09 | String Handling | `find`/`replace`, `substr`, case conversion, string reversal |
+| Lab-10 | Structures | `struct`, nested structures, struct arrays, CRUD operations |
+| Lab-11 | File Handling | `ifstream`/`ofstream`, file copy/append, struct persistence |
+| Lab-12 | Pointers | Pointer parameters, dereferencing, pointer arithmetic |
 
-**Key Concepts:** `struct` pointers, pass-by-reference, memory-safe data swapping
+## Learning Progression
 
----
+The semester builds cumulatively: **Labs 1–2** establish core syntax, I/O, and conditional branching. **Labs 3–4** extend into iteration, from single loops to nested loop-driven patterns. **Labs 5–6** introduce arrays in one and two dimensions, including search, sorting, and matrix operations. **Lab 7** formalizes modular design through functions, which **Lab 8** builds on with recursion and overloading. **Lab 9** applies these skills to string manipulation, while **Lab 10** introduces `struct` to model structured, real-world data. **Lab 11** adds persistence through file I/O, and **Lab 12** closes the semester with pointers, tying together structs, arrays, and functions through pointer-based parameter passing and memory-level manipulation.
 
-### Task 2 — Managing Expenses
-**File:** `task2_expense_manage.cpp`
+## Repository Structure
 
-Calculates the **total expenditure** and **average spending** of a grocery trip by passing an integer array of expenses into a calculation function via a pointer.
+```text
+CSLab/
+└── Sem-01/
+    ├── Lab-01/
+    │   ├── task1_miles_to_km.cpp
+    │   ├── ...
+    │   └── README.md
+    ├── Lab-02/
+    │   └── README.md
+    ├── Lab-03/
+    │   └── README.md
+    ├── Lab-04/
+    │   └── README.md
+    ├── Lab-05/
+    │   └── README.md
+    ├── Lab-06/
+    │   └── README.md
+    ├── Lab-07/
+    │   └── README.md
+    ├── Lab-08/
+    │   └── README.md
+    ├── Lab-09/
+    │   └── README.md
+    ├── Lab-10/
+    │   └── README.md
+    ├── Lab-11/
+    │   ├── task1_backup_sys/
+    │   ├── task2_quote_store/
+    │   ├── task3_std_record_system/
+    │   ├── task4_grades_update_app/
+    │   └── README.md
+    ├── Lab-12/
+    │   └── README.md
+    └── README.md
+```
 
-**Key Concepts:** Array-pointer equivalence, pointer parameters, arithmetic via pointers
+## Getting Started
 
----
+Each lab directory is self-contained: its `README.md` documents every task file with a summary table and detailed breakdown, and each `.cpp` file compiles independently with no external dependencies beyond the C++ standard library.
 
-### Task 3 — Key Exchange at a Security Checkpoint
-**File:** `task3_key_swap_pointer.cpp`
-
-Performs a **memory-level swap** of two integer security key values using **pointer dereferencing**, directly accessing and exchanging values stored at their respective memory addresses.
-
-**Key Concepts:** Pointer dereferencing (`*`), address-of operator (`&`), in-place value swapping
-
----
-
-### Task 4 — Organizing a Shelf of Books
-**File:** `task4_organize_books.cpp`
-
-Sorts an array of book heights in **ascending order** using a **bubble sort** algorithm. The array is passed to the sorting function via a pointer, ensuring the original dataset is modified directly.
-
-**Key Concepts:** Pointer-based array passing, bubble sort, in-place sorting
-
----
-
-### Task 5 — Finding the Tallest Person in a Group
-**File:** `task5_find_tallest.cpp`
-
-Uses a **dynamic tracking pointer** to traverse an array of heights and stores the memory address of the maximum value — outputting both the tallest height and its **exact index position** in the array.
-
-**Key Concepts:** Pointer traversal, tracking pointer pattern, index recovery from pointer arithmetic
-
----
-
-## 💡 Concepts Covered
-
-| Concept | Tasks |
-|---|---|
-| Struct pointers | Task 1 |
-| Pass-by-reference | Task 1 |
-| Array-pointer equivalence | Task 2, Task 4 |
-| Pointer dereferencing | Task 3 |
-| Pointer traversal | Task 5 |
-| In-place data modification | Task 3, Task 4 |
-| Tracking pointer pattern | Task 5 |
-
----
-
-## ⚙️ How to Compile & Run
-
-Each task is a standalone `.cpp` file. Compile and run individually using `g++`:
+To explore a lab, open its README via the navigation links above, then compile any task directly:
 
 ```bash
-g++ task1_std_info_swap.cpp -o task1 && ./task1
-g++ task2_expense_manage.cpp -o task2 && ./task2
-g++ task3_key_swap_pointer.cpp -o task3 && ./task3
-g++ task4_organize_books.cpp -o task4 && ./task4
-g++ task5_find_tallest.cpp -o task5 && ./task5
+g++ taskN_name.cpp -o taskN
+./taskN
 ```
+
+Lab-11 is the exception — its tasks live in subfolders paired with the data files they read from or write to, so compile from within the relevant subfolder (see [Lab-11's README](./Lab-11/README.md) for details).

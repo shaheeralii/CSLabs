@@ -1,63 +1,63 @@
-# Lab 06: Multi-Dimensional Arrays in C++
+# Lab-06 — Multi-Dimensional Arrays
 
-**Author:** Syed Shaheer Ali  
-**Course:** Programming Fundamentals / Data Structures  
-**Topic:** Multi-Dimensional Arrays (2D Matrices & Applications)
+## Overview
 
----
+This lab covers two-dimensional arrays and their use in matrix operations and grid-based systems through five programs: matrix addition, matrix transposition with per-column averaging, 2D-to-1D linearization with run-length encoding, a menu-driven seat reservation system built on function prototypes, and an interactive Tic-Tac-Toe game.
 
-## 📌 Repository Overview
+## Objectives
 
-This repository contains C++ implementations for **Lab 06**, focusing on working with multi-dimensional arrays, matrix transformations, array linearization, dynamic row-column manipulation, and grid-based interactive applications.
+- Declare, populate, and iterate 2D arrays using nested loops
+- Perform matrix addition and matrix transposition
+- Flatten a 2D array into 1D using row-major index mapping
+- Apply run-length encoding to compress sequential data
+- Pass 2D arrays to functions, including `const` parameters for read-only access
+- Implement win/draw detection logic across rows, columns, and diagonals of a fixed-size grid
 
----
+## Tasks
 
-## 📁 File Structure & Task Descriptions
+| Task | Source File | What It Does | Key Concepts |
+|---|---|---|---|
+| 1 | `task1_inv_track_module.cpp` | Adds two inventory matrices element-wise | 2D arrays, matrix addition |
+| 2 | `task2_grade_organize.cpp` | Transposes a student/assignment grade matrix and computes averages | Matrix transpose, nested loops |
+| 3 | `task3_linearization.cpp` | Flattens a pixel grid to 1D and applies run-length encoding | Row-major linearization, RLE compression |
+| 4 | `task4_event_seat_mgmngt.cpp` | Menu-driven seat reservation system over a 5×5 grid | 2D arrays as function parameters, `switch` menu |
+| 5 | `task5_tictactoe.cpp` | Interactive 3×3 Tic-Tac-Toe with win/draw detection | 2D char arrays, function-based game logic |
 
-### 1. `task1_inv_track_module.cpp`
-* **Task Title:** Inventory Tracking Module (Matrix Addition)
-* **Purpose:** Consolidates warehouse inventory levels across multiple product lines and locations. The program reads two 2D matrices representing current (`Matrix A`) and previous month (`Matrix B`) stock counts, then computes their element-wise sum to generate a consolidated inventory report.
-* **Key Concepts:** 2D Array Traversals, Matrix Addition, Standard Input/Output.
+## Task Details
 
----
+**Task 1 — Inventory Tracking Module.** Reads two matrices (current and previous month inventory) of user-specified dimensions into fixed `MAX × MAX` arrays, adds them element-wise into a result matrix, and prints the consolidated totals per product/location.
 
-### 2. `task2_grade_organize.cpp`
-* **Task Title:** Student Grades Organization (Matrix Transpose)
-* **Purpose:** Re-indexes student academic performance data for analytical processing. It accepts an N × M matrix (Students × Assignments), transposes it into an M × N matrix (Assignments × Students), and calculates the average score for each individual assignment.
-* **Key Concepts:** Matrix Transposition, Index Swapping ((i, j) → (j, i)), Floating-point Averaging.
+**Task 2 — Student Grades Organization.** Reads a students × assignments grade matrix, transposes it into an assignments × students matrix by swapping index order, displays both matrices, and computes the average grade per assignment from the transposed rows.
 
----
+**Task 3 — Image Compression (Linearization).** Reads a 2D grid of pixel intensity values, flattens it into a 1D array using the row-major formula `index = row * cols + col`, then compresses the resulting 1D stream with run-length encoding — scanning for consecutive identical values and reporting each run as a `[count, value]` pair alongside original vs. compressed size.
 
-### 3. `task3_linearization.cpp`
-* **Task Title:** Image Compression & Linearization
-* **Purpose:** Demonstrates image matrix unrolling/flattening used in computer vision and signal processing pipelines. It transforms a 2D image pixel grid into a 1D continuous linear stream using Row-Major Order mapping, followed by basic Run-Length Encoding (RLE) to evaluate data compression ratios.
-* **Key Concepts:** Row-Major Index Mapping (Index = i × cols + j), 2D-to-1D Unrolling, Run-Length Encoding (RLE).
+**Task 4 — Professional Event Management.** Implements a 5×5 seating grid (`string[ROWS][COLS]`) passed between functions via prototypes. A menu loop offers seat reservation (with 1-based-to-0-based index conversion and bounds checking), a breakdown of attendees by profession code (F/M/E), a count of available seats, and a formatted matrix view — all through dedicated functions operating on the shared grid.
 
----
+**Task 5 — Virtual Tic-Tac-Toe.** Initializes a 3×3 `char` board with placeholder digits `1`–`9`, then alternates turns between players `X` and `O`. Each move is validated for bounds and cell occupancy via `makeMove()`; `checkWin()` tests all rows, columns, and both diagonals, and `checkDraw()` detects a full board with no winner. Moves are read as raw row/column indices with no 1-based offset conversion.
 
-### 4. `task4_event_seat_mgmngt.cpp`
-* **Task Title:** Professional Event Management - Seating Arrangement
-* **Purpose:** Provides a real-time interactive terminal application to manage a 5 × 5 conference room seating layout. Features include seat bookings with designation tags (`F` = Finance, `M` = Marketing, `E` = Engineering), real-time profession metric counting, available seat calculation, and continuous grid display.
-* **Key Concepts:** Menu-Driven Control Loops, Modular Functions with 2D Array Parameters, State Tracking.
+## How to Run
 
----
-
-### 5. `task5_tictactoe.cpp`
-* **Task Title:** Interactive 2-Player Tic-Tac-Toe Game
-* **Purpose:** Implements a complete two-player Tic-Tac-Toe game on a 3 × 3 grid. It takes coordinate inputs from two players (`X` and `O`), updates the grid, validates against illegal moves/overwrites, and checks horizontal, vertical, and diagonal win vectors or draw states after every move.
-* **Key Concepts:** Game Loop Logic, 2D Grid State Validation, Win Condition Pattern Matching.
-
----
-
-## ⚙️ Compilation & Execution Instructions
-
-To compile and run any task using standard C++ compilers (GCC/G++):
+Each task is a standalone `.cpp` file with no external dependencies beyond the C++ standard library.
 
 ```bash
-# Example for Task 1
-g++ -o task1 task1_inv_track_module.cpp
+g++ task1_inv_track_module.cpp -o task1
 ./task1
+```
 
-# Example for Task 5
-g++ -o task5 task5_tictactoe.cpp
-./task5
+Compile and run any other task by substituting its filename in the same pattern. On Windows, run the resulting `.exe` in place of `./task1`.
+
+## Repository Structure
+
+```text
+Lab-06/
+├── task1_inv_track_module.cpp
+├── task2_grade_organize.cpp
+├── task3_linearization.cpp
+├── task4_event_seat_mgmngt.cpp
+├── task5_tictactoe.cpp
+└── README.md
+```
+
+## Learning Outcomes
+
+2D array declaration and traversal, matrix addition and transposition, row-major flattening with compression logic, function-based design for passing and modifying 2D arrays (including `const`-qualified read-only access), and grid-based game logic covering move validation and win/draw detection.

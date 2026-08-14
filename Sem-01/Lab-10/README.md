@@ -1,68 +1,65 @@
-# Lab 10: C++ Structures
+# Lab-10 — Structures
 
-This repository contains C++ implementations for **Lab 10: Structures**. The tasks demonstrate core concepts of procedural programming in C++, including structure definitions, nested structures, array manipulation, memory efficiency via references, and basic CRUD operations.
+## Overview
 
----
+This lab introduces `struct` as a tool for organizing related data, applied across five programs: a company hierarchy with nested employee/manager structures, a library management system with search and sort, a geometric distance calculator using nested `Point`/`Line` structures, a full CRUD hospital patient database, and a room area calculator demonstrating reference-based struct parameters.
 
-## 📁 Files & Task Overview
+## Objectives
 
-| File Name | Task Name | Key Concepts Covered |
-| :--- | :--- | :--- |
-| `task1_company_view.cpp` | **Task 1: Company Hierarchy Overview** | Nested Structures, Arrays of Structures, Data Hierarchy |
-| `task2_library_mgmnt_sys.cpp` | **Task 2: Library Management System** | Searching (Linear Search), Sorting (Bubble Sort), Struct Arrays |
-| `task3_dist_calculator.cpp` | **Task 3: Geometric Line Distance Calculator** | Mathematical Computations (`<cmath>`), Nested Struct Composition |
-| `task4_hospital_mgmnt_sys.cpp` | **Task 4: Hospital Management System** | Data CRUD (Add, Update, Search, Delete), Array Shifting |
-| `task5_area_calculator.cpp` | **Task 5: Room Area Calculator** | Pass-by-Reference (`&`), Pass-by-Const-Reference (`const &`) |
+- Define and use `struct` to group related fields into a single data type
+- Nest structures within other structures (e.g. `Employee` inside `Department`, `Point` inside `Line`)
+- Pass structure arrays to functions by pointer/array reference and modify them via `int &count`
+- Pass individual structures by reference (`&`) and `const` reference for efficient read/write access
+- Implement CRUD-style operations (add, search, update, delete, display) over structure arrays
+- Implement linear search and a basic sorting routine over an array of structures
 
----
+## Tasks
 
-## 📝 Detailed Task Descriptions
+| Task | Source File | What It Does | Key Concepts |
+|---|---|---|---|
+| 1 | `task1_company_view.cpp` | Manages departments with a manager and nested employee list | Nested structures, struct arrays |
+| 2 | `task2_library_mgmnt_sys.cpp` | Adds, searches, sorts, and displays book records | Struct arrays, linear search, bubble sort |
+| 3 | `task3_dist_calculator.cpp` | Computes Euclidean distance between two points on a line | Nested structures, `const` reference parameters |
+| 4 | `task4_hospital_mgmnt_sys.cpp` | Full CRUD patient record system | Struct arrays, reference parameters, record shifting |
+| 5 | `task5_area_calculator.cpp` | Calculates rectangular room area | Pass-by-reference and `const` reference structs |
 
-### 1. `task1_company_view.cpp`
-* **Purpose:** Models an organizational hierarchy consisting of departments, assigned managers, and employees.
-* **Key Features:**
-  * Defines an `Employee` structure and a nested `Department` structure.
-  * Allows adding departments with optional manager assignments.
-  * Displays structured views of departments along with their associated workforce.
+## Task Details
 
-### 2. `task2_library_mgmnt_sys.cpp`
-* **Purpose:** Manages a digital library catalog storing titles, authors, and publication years.
-* **Key Features:**
-  * Allows adding new book records into a static array.
-  * Implements search functions to locate books by title or retrieve all titles by a given author.
-  * Features an array-sorting algorithm (Bubble Sort) to organize books alphabetically by title.
+**Task 1 — Company Hierarchy Overview.** Defines an `Employee` struct and a `Department` struct containing a manager `Employee`, a fixed-size array of up to 20 employee `Employee`s, and a `hasManager` flag. A menu loop lets the user add departments (capturing manager details conditionally and looping to collect each employee's data) or view all departments and their nested employee/manager information.
 
-### 3. `task3_dist_calculator.cpp`
-* **Purpose:** Computes the Euclidean distance between two 2D points using nested geometric structures.
-* **Key Features:**
-  * Defines a 2D Cartesian `Point` structure (`x`, `y`) composed inside a `Line` structure (`start`, `end`).
-  * Applies the distance formula: 
-    $$\text{distance} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$
-  * Demonstrates modular design by separating coordinate input gathering from mathematical execution.
+**Task 2 — Library Management System.** Stores `Book` records (`title`, `author`, `yearPub`) in a fixed-size array. Menu options add a book via `getline`, perform linear search by title or by author, sort books by title using a bubble-sort-style nested loop, and display all records.
 
-### 4. `task4_hospital_mgmnt_sys.cpp`
-* **Purpose:** Implements a full patient database system for hospital administration.
-* **Key Features:**
-  * Manages patient records (ID, Name, Age, Medical History).
-  * Supports record updates and specific patient searches.
-  * Implements deletion by left-shifting array elements to maintain data sequence and memory integrity.
+> **Note:** The swap logic inside `sortBooks()` assigns `arr[j] = temp` instead of `arr[j+1] = temp`, so the intended swap has no net effect on the array order. Additionally, the book counter `Tcount` in `main()` is declared without initialization, which may lead to undefined behavior on the first menu operation.
 
-### 5. `task5_area_calculator.cpp`
-* **Purpose:** Calculates the floor area of a rectangular room using optimized parameter passing.
-* **Key Features:**
-  * Defines a simple `Room` structure with `length` and `width` members.
-  * Demonstrates **Pass-by-Reference (`Room &`)** for input functions to modify struct fields directly.
-  * Demonstrates **Pass-by-Const-Reference (`const Room &`)** for read-only calculations to eliminate memory copy overhead while ensuring immutability.
+**Task 3 — Geometric Points and Lines Distance Calculator.** Defines a `Point` struct (`x`, `y`) nested inside a `Line` struct (`start`, `end`). `getLineInput()` reads both endpoints, and `calcDist()` takes the `Line` by `const` reference to compute the Euclidean distance via `sqrt(dx² + dy²)`.
 
----
+**Task 4 — Hospital Management System.** Defines a `Patient` struct (`id`, `name`, `age`, `medicalHistory`) and implements full CRUD functionality: `addPatient()` (auto-assigns sequential IDs), `updatePatient()` and `searchPatient()` (both by ID lookup), `deletePatient()` (removes a record and left-shifts subsequent elements to fill the gap, decrementing the count by reference), and `displayAll()`. A `clearBuffer()` helper uses `cin.ignore()` with `numeric_limits<streamsize>::max()` to safely mix `cin >>` and `getline()`.
 
-## 🛠️ How to Compile & Run
+**Task 5 — Room Area Calculator.** Defines a `Room` struct (`length`, `width`). `inputDimensions()` takes the struct by reference to populate it directly; `calculateArea()` and `displayArea()` take it by `const` reference to compute and print the area without copying or modifying the struct.
 
-To compile and execute any task using standard C++ compilers (GCC/G++):
+## How to Run
+
+Each task is a standalone `.cpp` file with no external dependencies beyond the C++ standard library.
 
 ```bash
-# Example: Compiling Task 1
-g++ -o task1 task1_company_view.cpp
-
-# Running the executable
+g++ task1_company_view.cpp -o task1
 ./task1
+```
+
+Compile and run any other task by substituting its filename in the same pattern. On Windows, run the resulting `.exe` in place of `./task1`.
+
+## Repository Structure
+
+```text
+Lab-10/
+├── task1_company_view.cpp
+├── task2_library_mgmnt_sys.cpp
+├── task3_dist_calculator.cpp
+├── task4_hospital_mgmnt_sys.cpp
+├── task5_area_calculator.cpp
+└── README.md
+```
+
+## Learning Outcomes
+
+Grouping related data with `struct`, nesting structures to model hierarchical relationships, managing struct arrays with reference-based count tracking, implementing linear search and record-shifting deletion over structured data, and choosing between pass-by-reference and pass-by-`const`-reference for struct parameters.

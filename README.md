@@ -4,64 +4,53 @@
 ![GitHub last commit](https://img.shields.io/github/last-commit/shaheeralii/CSLabs)
 ![GitHub stars](https://img.shields.io/github/stars/shaheeralii/CSLabs?style=social)
 
-This repository contains my complete **Programming lab work for the BSCS program**, organized semester-wise.  
-It serves as a structured collection of programming exercises, demonstrating my progress in problem-solving and software development fundamentals.
+> A structured collection of programming laboratory coursework completed throughout my Computer Science degree.
 
----
+## Overview
 
-## 📌 Overview
+This repository archives lab coursework completed as part of a Computer Science degree, organized by semester and lab course. Each lab course contains individual labs with source code and accompanying documentation, tracking the progression of programming concepts and practical skills across the degree.
 
-This project is designed to:
-- Track my **academic programming progress**
-- Strengthen **problem-solving skills**
-- Maintain a clean and organized **coding portfolio**
+## Repository Structure
 
----
+The repository is organized as `Semester → Lab Course → Individual Lab → Source Code / README`. Each semester folder contains one or more lab course directories; each lab course directory contains numbered lab folders with source files and a dedicated README.
 
-## 🎯 Objectives
+```text
+CSLab/
+└── Sem-01/
+    ├── Lab-01/ ... Lab-12/
+    └── README.md
+```
 
-- Build a strong foundation in **computer programming**
-- Practice **problem-solving and logical thinking**
-- Maintain a well-organized academic coding portfolio
-- Track learning progress across semesters
 
----
+Currently, the repository contains one documented semester. Additional semesters and lab courses will follow the same structural pattern as they are added.
 
-## 🧠 Skills & Concepts Covered
+## Coursework
 
-Across different semesters, this repository includes:
+### Semester 01 — CSL 113: Computer Programming Lab
 
-- Basic Programming (Input/Output)
-- Conditional Logic (if-else, switch)
-- Loops and Iterations
-- Functions and Modular Programming
-- Arrays and Strings
-- File Handling 
-- Object-Oriented Programming 
+Twelve labs covering C++ fundamentals through to pointers: I/O and conditionals, loops, arrays (including multi-dimensional), functions, recursion, string handling, structures, file handling, and pointers. Full details are available in the [Semester 01 documentation](./Sem-01/README.md).
 
----
+## Programming Languages
 
-## 📌 Notes
+| Language | Used In |
+|---|---|
+| C++ | Semester 01 — CSL 113 |
 
-- Each lab is organized in a **clean folder structure**
-- Code is written with readability and learning clarity in mind
-- This repository will be continuously updated throughout the degree
+## Learning Progression
 
----
+Semester 01 establishes core programming fundamentals in C++, moving from basic syntax and control flow through iterative and array-based problem solving, into modular design with functions and recursion, and finally into structured and pointer-based memory management. This progression reflects a standard introductory sequence for procedural programming.
 
-## 👤 Author
+## Repository Navigation
 
-**Syed Shaheer Ali**  
-BSCS Student (1st Semester)
-Bahria University
+| Semester | Lab Course | Language(s) | Documentation |
+|---|---|---|---|
+| Semester 01 | CSL 113 — Computer Programming Lab | C++ | [View Labs](./Sem-01/README.md) |
 
----
+## Notes
 
-## 🚀 Future Improvements
+New semesters are added as top-level `Sem-XX` directories, each following the same internal structure: a semester-level README linking to its lab courses, and lab course directories containing individually documented labs.
 
-- Add detailed documentation for each lab
-- Include output screenshots
-- Optimize and refactor older code
-- Add advanced projects
+## Author
 
----
+**Syed Shaheer Ali**
+BS Computer Science, Bahria University, Karachi Campus

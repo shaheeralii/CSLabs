@@ -1,58 +1,70 @@
-# Lab 09: String Handling
+# Lab-09 — String Handling
 
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+## Overview
 
-This repository contains C++ solutions for **Lab 09**, focusing on string manipulation, character-level operations, and built-in string functions to process and transform text data.
+This lab covers `std::string` manipulation through six console programs: word replacement within a message, length-based comparison, multi-part concatenation, string duplication, combined uppercase/underscore/reversal transformation, and paragraph capitalization.
 
----
+## Objectives
 
-## 🗒️ Task Overview
+- Search and replace substrings using `find()` and `replace()`
+- Compare strings by length using the `length()` member function
+- Concatenate multiple strings with the `+` operator
+- Duplicate string content using `substr()`
+- Transform character case with `toupper()` and `<cctype>` functions
+- Reverse a string by iterating in descending index order
+- Detect and capitalize the first alphabetic character in a block of text
 
-| File | Task | Description |
-|---|---|---|
-| `task1_replace_word.cpp` | **Greeting Card Company** | Replaces targeted words within a personalized greeting card message string using string substitution. |
-| `task2_compare_strings.cpp` | **Feature Enhancement** | Compares the character lengths of two input status messages and displays the shorter one, or identifies if they are equal. |
-| `task3_basic_concatenation.cpp` | **Customer Service** | Takes separate multi-part text responses from an agent and concatenates them into a single coherent message. |
-| `task4_string_dupe.cpp` | **Text Processing Application** | Reads a string input from the user and duplicates its content completely into another empty string. |
-| `task5_manipulating_string.cpp` | **String Manipulator** | Modifies a name string into a structured username by converting characters to uppercase, substituting spaces with underscores, and reversing the entire string. |
-| `task6_capitalize_sentence.cpp` | **Capitalize Sentence** | Processes an input text sentence or paragraph and reformats it by converting the first letter of each individual word to uppercase. |
+## Tasks
 
----
+| Task | Source File | What It Does | Key Concepts |
+|---|---|---|---|
+| 1 | `task1_replace_word.cpp` | Replaces all occurrences of a target word in a message | `find()`, `replace()`, loop-based substitution |
+| 2 | `task2_compare_strings.cpp` | Compares two messages and reports the shorter one | `length()`, conditional comparison |
+| 3 | `task3_basic_concatenation.cpp` | Combines four text parts into one message | String concatenation (`+`) |
+| 4 | `task4_string_dupe.cpp` | Duplicates an input string into a new string | `substr()` |
+| 5 | `task5_manipulating_string.cpp` | Converts a name to uppercase, replaces spaces with underscores, and reverses it | `toupper()`, character iteration, reversal |
+| 6 | `task6_capitalize_sentence.cpp` | Capitalizes the first letter of a paragraph | `isalpha()`, `toupper()` |
 
-## 📁 File Structure
+## Task Details
 
+**Task 1 — Greeting Card Company.** Reads a full message via `getline`, then a target word and replacement word. Uses `input.find(wordSearch)` in a loop with `input.replace()` to substitute every occurrence, advancing the search position past each replacement.
+
+> **Note:** The result of `input.find()` (a `string::size_type`) is stored in an `int` variable. On typical implementations, an unmatched search returns `string::npos`, which does not convert cleanly to `int` and can affect the loop's termination behavior for messages where the target word is absent.
+
+**Task 2 — Feature Enhancement.** Reads two full-line messages and passes them into `compareLength()`, which compares their `.length()` values and prints whichever is shorter, or reports equal length if they match.
+
+**Task 3 — Customer Service.** Reads four separate text parts via `getline` and passes them into `combineString()`, which concatenates them with spaces using the `+` operator into a single final message.
+
+**Task 4 — Text Processing Application.** Reads a string and passes it into `copyString()`, which creates a duplicate using `substr(0, length())` and prints the copy.
+
+**Task 5 — String Manipulator.** Reads a name, then `modifyString()` iterates over each character converting it to uppercase with `toupper()` and replacing spaces with underscores, before building a second string by appending characters from the end of the modified string backward to reverse it.
+
+**Task 6 — Capitalize Sentence in a Paragraph.** Reads a paragraph and scans for the first alphabetic character using `isalpha()`, capitalizing only that character with `toupper()` before printing the modified text — the loop stops (via `break`) after the first match, so it capitalizes only the very first letter of the paragraph rather than every word.
+
+## How to Run
+
+Each task is a standalone `.cpp` file with no external dependencies beyond the C++ standard library.
+
+```bash
+g++ task1_replace_word.cpp -o task1
+./task1
 ```
+
+Compile and run any other task by substituting its filename in the same pattern. On Windows, run the resulting `.exe` in place of `./task1`.
+
+## Repository Structure
+
+```text
 Lab-09/
 ├── task1_replace_word.cpp
 ├── task2_compare_strings.cpp
 ├── task3_basic_concatenation.cpp
 ├── task4_string_dupe.cpp
 ├── task5_manipulating_string.cpp
-└── task6_capitalize_sentence.cpp
+├── task6_capitalize_sentence.cpp
+└── README.md
 ```
 
----
+## Learning Outcomes
 
-## 💡 Concepts Covered
-
-| Concept | Tasks |
-|---|---|
-| String substitution (`find` & `replace`) | Task 1 |
-| String length comparison | Task 2 |
-| String concatenation | Task 3 |
-| String copying | Task 4 |
-| `toupper`, space-to-underscore, `reverse` | Task 5 |
-| Word-by-word capitalization | Task 6 |
-
----
-
-## ⚙️ How to Compile & Run
-
-```bash
-g++ task1_replace_word.cpp -o task1 && ./task1
-g++ task2_compare_strings.cpp -o task2 && ./task2
-g++ task3_basic_concatenation.cpp -o task3 && ./task3
-g++ task4_string_dupe.cpp -o task4 && ./task4
-g++ task5_manipulating_string.cpp -o task5 && ./task5
-g++ task6_capitalize_sentence.cpp -o task6 && ./task6
-```s
+Substring search and replacement, length-based string comparison, multi-string concatenation, string duplication via `substr()`, character-level case transformation and reversal, and selective capitalization of paragraph text.
