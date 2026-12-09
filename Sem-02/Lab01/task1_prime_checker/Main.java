@@ -1,4 +1,4 @@
-//Task1: Write a program to check whether a given number is prime.
+//Task 1: Write a program to check whether a given number is prime.
 package Lab01.task1_prime_checker;
 import java.util.Scanner;
 
